@@ -8,8 +8,8 @@ import ThemeToggle from "./ThemeToggle";
 
 const navItems = [
   { name: "Projects", href: "/#projects", icon: FolderGit2 },
+  { name: "Tech", href: "/#tech", icon: Code2 },
   { name: "Experience", href: "/#work", icon: Briefcase },
-  { name: "Skills", href: "/#tech", icon: Code2 },
   { name: "Contact", href: "mailto:dilukshaupeka@gmail.com", icon: Mail },
 ];
 

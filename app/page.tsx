@@ -139,10 +139,20 @@ export default function Home() {
         </section>
 
         <div className="mt-24 space-y-24 md:mt-32 md:space-y-28">
+          {/* ───────────── Showcase ───────────── */}
+          <section id="showcase" className="scroll-mt-32">
+            <SectionHeading
+              index="01"
+              eyebrow="Demos"
+              title="Product Showcase"
+            />
+            <VideoCarousel />
+          </section>
+
           {/* ───────────── Projects ───────────── */}
           <section id="projects" className="scroll-mt-32">
             <SectionHeading
-              index="01"
+              index="02"
               eyebrow="Selected work"
               title="Featured Projects"
               action={
@@ -198,20 +208,20 @@ export default function Home() {
             </div>
           </section>
 
-          {/* ───────────── Showcase ───────────── */}
-          <section id="showcase" className="scroll-mt-32">
+          {/* ───────────── Skills ───────────── */}
+          <section id="tech" className="scroll-mt-32">
             <SectionHeading
-              index="02"
-              eyebrow="Demos"
-              title="Product Showcase"
+              index="03"
+              eyebrow="Toolkit"
+              title="Technical Arsenal"
             />
-            <VideoCarousel />
+            <Skills />
           </section>
 
           {/* ───────────── Experience ───────────── */}
           <section id="work" className="scroll-mt-32">
             <SectionHeading
-              index="03"
+              index="04"
               eyebrow="Experience"
               title="Work Experience"
             />
@@ -270,16 +280,6 @@ export default function Home() {
                 ))}
               </div>
             </article>
-          </section>
-
-          {/* ───────────── Skills ───────────── */}
-          <section id="tech" className="scroll-mt-32">
-            <SectionHeading
-              index="04"
-              eyebrow="Toolkit"
-              title="Technical Arsenal"
-            />
-            <Skills />
           </section>
 
           {/* ───────────── Now ───────────── */}

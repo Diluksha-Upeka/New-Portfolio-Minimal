@@ -5,10 +5,10 @@ import { motion } from "framer-motion";
 
 const sections = [
   { id: "home", label: "Start" },
-  { id: "projects", label: "Projects" },
   { id: "showcase", label: "Demos" },
-  { id: "work", label: "Work" },
+  { id: "projects", label: "Projects" },
   { id: "tech", label: "Skills" },
+  { id: "work", label: "Work" },
   { id: "focus", label: "Now" },
 ];
 
