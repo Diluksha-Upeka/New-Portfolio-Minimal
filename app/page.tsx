@@ -236,10 +236,12 @@ export default async function Home() {
                 Featured Projects
               </h2>
               <a
-                href="/projects"
+                href={`${HERO_DATA.github}?tab=repositories`}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="zen-underline group flex items-center gap-1 text-sm font-medium text-zen-subtext transition-colors hover:text-zen-text"
               >
-                View all projects
+                All repositories
                 <ArrowUpRight
                   size={14}
                   className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
