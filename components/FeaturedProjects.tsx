@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, X, Github } from "lucide-react";
@@ -60,6 +60,46 @@ export default function FeaturedProjects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("all");
   const [showAll, setShowAll] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  // Modal keyboard support: focus the close button on open, close on
+  // Escape, keep Tab inside the dialog, and restore focus on close.
+  useEffect(() => {
+    if (!selectedProject) return;
+
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSelectedProject(null);
+        return;
+      }
+      if (e.key !== "Tab" || !dialogRef.current) return;
+
+      const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      previouslyFocused?.focus();
+    };
+  }, [selectedProject]);
 
   const filteredProjects =
     activeCategory === "all"
@@ -91,6 +131,8 @@ export default function FeaturedProjects() {
               return (
                 <button
                   key={category}
+                  type="button"
+                  aria-pressed={isActive}
                   onClick={() => {
                     setActiveCategory(category);
                     setShowAll(false);
@@ -175,7 +217,14 @@ export default function FeaturedProjects() {
                         Key learning: {project.learning}
                       </span>
                     </p>
-                    <button className="inline-flex shrink-0 items-center border-b border-transparent pb-0.5 text-xs font-bold text-zen-subtext transition-colors group-hover:border-zen-accent group-hover:text-zen-accent md:text-sm">
+                    {/* Real button for keyboard/screen-reader users; the
+                        click bubbles to the card's onClick to open the modal. */}
+                    <button
+                      type="button"
+                      aria-haspopup="dialog"
+                      aria-label={`View details for ${project.name}`}
+                      className="inline-flex shrink-0 items-center rounded-sm border-b border-transparent pb-0.5 text-xs font-bold text-zen-subtext transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zen-accent focus-visible:ring-offset-4 focus-visible:ring-offset-zen-paper group-hover:border-zen-accent group-hover:text-zen-accent md:text-sm"
+                    >
                       View Details <ArrowUpRight size={16} className="ml-1" />
                     </button>
                   </div>
@@ -205,13 +254,21 @@ export default function FeaturedProjects() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelectedProject(null)}
+              aria-hidden="true"
               className="absolute inset-0 bg-stone-100/60 backdrop-blur-md dark:bg-black/60"
             />
             <motion.div
+              ref={dialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="project-dialog-title"
               layoutId={`card-${selectedProject.name}`}
               className="border-zen-surface/50 relative z-10 flex max-h-[85vh] w-full max-w-2xl flex-col rounded-2xl border bg-zen-bg shadow-2xl shadow-stone-200 dark:shadow-black"
             >
               <button
+                ref={closeButtonRef}
+                type="button"
+                aria-label="Close project details"
                 onClick={(e) => {
                   e.stopPropagation();
                   setSelectedProject(null);
@@ -244,12 +301,20 @@ export default function FeaturedProjects() {
               </div>
 
               {/* Content Section - Bottom */}
-              <div className="custom-scrollbar flex flex-col overflow-y-auto p-6 md:p-8">
+              {/* data-lenis-prevent lets this panel scroll natively instead
+                  of Lenis hijacking the wheel and scrolling the page behind. */}
+              <div
+                data-lenis-prevent
+                className="custom-scrollbar flex flex-col overflow-y-auto p-6 md:p-8"
+              >
                 <motion.div
                   layoutId={`title-${selectedProject.name}`}
                   className="mb-4"
                 >
-                  <h3 className="mb-3 font-heading text-2xl font-bold leading-tight text-zen-text">
+                  <h3
+                    id="project-dialog-title"
+                    className="mb-3 font-heading text-2xl font-bold leading-tight text-zen-text"
+                  >
                     {selectedProject.name}
                   </h3>
                   <div className="flex flex-wrap gap-2">
