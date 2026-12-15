@@ -17,6 +17,8 @@ export interface Project {
 }
 
 export const HERO_DATA = {
+  name: "Upeka Diluksha",
+  availability: "Open to AI & backend roles",
   subtitle:
     "Final-Year Computer Engineering Undergraduate, University of Ruhuna.",
   title: "Building production-ready AI systems ",
@@ -63,33 +65,67 @@ export const SHOWCASE_VIDEOS = [
   },
 ];
 
-export const TECH_ARSENAL = [
+export const SKILL_GROUPS = [
   {
-    category: "\ud83e\udde0 AI / ML Systems",
-    bullets: [
-      "Model training, evaluation & persistence",
-      "Pipelines (scikit-learn, custom preprocessing)",
-      "Computer Vision (OpenCV, real-time inference)",
+    title: "AI / ML Systems",
+    summary: "LLM apps, RAG and agents, model training and evaluation.",
+    skills: [
+      "Python",
+      "PyTorch",
+      "TensorFlow",
+      "LangChain",
+      "LangGraph",
+      "LlamaIndex",
+      "MCP",
+      "Hugging Face",
+      "RAG",
+      "Pinecone",
+      "Qdrant",
+      "LLM APIs (Gemini, Llama, Groq)",
+      "Whisper",
+      "OpenCV",
+      "scikit-learn",
+      "Pandas",
     ],
-    tags: ["TensorFlow", "PyTorch", "Python"],
   },
   {
-    category: "\ud83c\udf10 Software Engineering",
-    bullets: [
-      "REST & real-time APIs (Node.js, Socket.io)",
-      "Frontend systems (React, Next.js, React Native)",
-      "Authentication, state management, scalability",
+    title: "Software Engineering",
+    summary: "Typed frontends, REST and real-time APIs, mobile apps.",
+    skills: [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "React Native",
+      "Node.js",
+      "Express",
+      "FastAPI",
+      "Flask",
+      "Socket.io",
+      "Streamlit",
+      "PHP / Laravel",
     ],
-    tags: ["TypeScript", "Node.js", "Next.js"],
   },
   {
-    category: "\u2601\ufe0f Dev & Ops",
-    bullets: [
-      "Dockerized services & containers",
-      "AWS deployment basics",
-      "Git-based collaboration",
+    title: "Data & Infrastructure",
+    summary:
+      "Streaming, pipelines, observability and the databases behind them.",
+    skills: [
+      "Docker",
+      "GitHub Actions",
+      "AWS",
+      "Kafka",
+      "Spark",
+      "Airflow",
+      "OpenTelemetry",
+      "Prometheus",
+      "Grafana",
+      "PostgreSQL",
+      "Neo4j",
+      "Redis",
+      "MySQL",
+      "Git",
+      "Linux",
     ],
-    tags: ["Docker", "Git", "Linux"],
   },
 ];
 
@@ -116,6 +152,37 @@ export const WORK_EXPERIENCE = [
 
 export const FEATURED_PROJECTS: Project[] = [
   {
+    name: "Job Application Agent",
+    description:
+      "A multi-agent LangGraph system that scores your fit for a job posting, backs every claim with a quote from your resume, and only then writes the cover letter.",
+    learning:
+      "Built a checkpointed 13-node graph with map-reduce scoring, human-in-the-loop review, and an arithmetic verifier that drops any claim your resume can't support. Covered by 129 offline tests.",
+    tech: ["LangGraph", "Groq", "FastAPI", "Streamlit", "SQLite"],
+    category: "ai-ml",
+    logo: "JA",
+    githubUrl: "https://github.com/Diluksha-Upeka/job-app-agent",
+    image: "/projects/job-agent.webp",
+  },
+  {
+    name: "Ravel (Incident Intelligence)",
+    description:
+      "A supervisor agent coordinates log, metric, trace and deploy-change specialists to investigate incidents in a simulated shop backend, then proposes fixes that need human approval to run.",
+    learning:
+      "Designed typed LangGraph state for parallel evidence collection, durable approvals and post-action verification, observed end to end with OpenTelemetry, Prometheus and Grafana.",
+    tech: [
+      "LangGraph",
+      "FastAPI",
+      "PostgreSQL",
+      "React",
+      "OpenTelemetry",
+      "Prometheus",
+      "Grafana",
+    ],
+    category: "mlops-infra",
+    logo: "RV",
+    githubUrl: "https://github.com/Diluksha-Upeka/NexOps",
+  },
+  {
     name: "NeuroSpace",
     description:
       "A multi-modal GraphRAG agent that converts video lectures and research papers into a navigable knowledge graph with agentic retrieval and cross-modal navigation.",
@@ -126,6 +193,17 @@ export const FEATURED_PROJECTS: Project[] = [
     logo: "NS",
     githubUrl: "https://github.com/Diluksha-Upeka/Neurospace",
     image: "/projects/neurospace.png",
+  },
+  {
+    name: "Enterprise MCP Ops Console",
+    description:
+      "A Model Context Protocol server for operations agents, with scoped tool access, hybrid vector and graph retrieval, a human approval queue for sensitive actions, and a Next.js console.",
+    learning:
+      "Implemented JWT and per-tool scope authorization, full audit logging, and human-in-the-loop gating over Qdrant and Neo4j retrieval.",
+    tech: ["MCP", "Python", "Next.js", "Qdrant", "Neo4j", "Docker"],
+    category: "ai-ml",
+    logo: "MC",
+    githubUrl: "https://github.com/Diluksha-Upeka/MCP",
   },
   {
     name: "ContextIQ (RAG System)",
@@ -139,6 +217,46 @@ export const FEATURED_PROJECTS: Project[] = [
     githubUrl: "https://github.com/Diluksha-Upeka/contextiq-rag",
     liveUrl: "https://contextiq-rag.vercel.app/",
     image: "/projects/contextiq.png",
+  },
+  {
+    name: "LankaDocs AI",
+    description:
+      "Document intelligence for Sinhala, Tamil and English PDFs: OCR fallback, hybrid BM25 and dense retrieval with reranking, and page-cited results with evidence confidence checks.",
+    learning:
+      "Built language-aware ingestion and Reciprocal Rank Fusion over BM25 and multilingual embeddings, with cross-encoder reranking.",
+    tech: [
+      "Python",
+      "FastAPI",
+      "Qdrant",
+      "Sentence Transformers",
+      "Tesseract OCR",
+      "Streamlit",
+    ],
+    category: "ai-ml",
+    logo: "LD",
+    githubUrl: "https://github.com/Diluksha-Upeka/LankaDocs-AI",
+  },
+  {
+    name: "LLM Stack From Scratch",
+    description:
+      "The core of the LLM and RAG stack in pure Python and NumPy: attention, chunking, k-means, an IVF vector index, tool-call validation and retries. No frameworks.",
+    learning:
+      "Rebuilt what FAISS, Pinecone and LangChain do under the hood to understand their trade-offs, alongside an agent loop built from scratch.",
+    tech: ["Python", "NumPy", "pytest"],
+    category: "ai-ml",
+    logo: "LS",
+    githubUrl: "https://github.com/Diluksha-Upeka/llm-stack-from-scratch",
+  },
+  {
+    name: "Fleet Operations Data Platform",
+    description:
+      "A Lambda-architecture platform for a ride-hailing fleet: Kafka and Spark streaming for live metrics, Airflow for daily cost reconciliation, served by FastAPI to a React dashboard.",
+    learning:
+      "Chose Lambda over Kappa for two very different data sources, and joined the streaming and batch paths in one PostgreSQL serving layer.",
+    tech: ["Kafka", "Spark", "Airflow", "PostgreSQL", "FastAPI", "React"],
+    category: "real-time",
+    logo: "FD",
+    githubUrl: "https://github.com/Diluksha-Upeka/Big-Data-Project",
   },
   {
     name: "AI Data Analyst",

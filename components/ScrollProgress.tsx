@@ -5,9 +5,11 @@ import { motion } from "framer-motion";
 
 const sections = [
   { id: "home", label: "Start" },
-  { id: "tech", label: "Skills" },
-  { id: "work", label: "Work" },
   { id: "projects", label: "Projects" },
+  { id: "showcase", label: "Demos" },
+  { id: "work", label: "Work" },
+  { id: "tech", label: "Skills" },
+  { id: "focus", label: "Now" },
 ];
 
 export default function ScrollProgress() {
@@ -83,7 +85,7 @@ export default function ScrollProgress() {
             <div
               className={`rounded-full transition-all duration-500 ease-out ${
                 activeSection === section.id
-                  ? "h-1.5 w-1.5 bg-zen-text ring-4 ring-white/50" // Active: Dot
+                  ? "h-1.5 w-1.5 bg-zen-accent ring-4 ring-zen-accent/15" // Active: Dot
                   : "h-1 w-1 bg-zen-surface group-hover:bg-zen-subtext" // Inactive: Small dot
               }`}
             />

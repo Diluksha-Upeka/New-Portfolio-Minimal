@@ -10,43 +10,9 @@ import {
   type ProjectCategory,
 } from "@/lib/data";
 
-const categoryStyles: Record<
-  ProjectCategory,
-  {
-    label: string;
-    chipClass: string;
-    stripClass: string;
-  }
-> = {
-  "ai-ml": {
-    label: "AI / ML",
-    chipClass:
-      "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
-    stripClass: "bg-emerald-500/60",
-  },
-  "full-stack": {
-    label: "Full-Stack",
-    chipClass:
-      "border-blue-500/40 bg-blue-500/10 text-blue-700 dark:text-blue-300",
-    stripClass: "bg-blue-500/60",
-  },
-  "real-time": {
-    label: "Real-Time",
-    chipClass:
-      "border-cyan-500/40 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300",
-    stripClass: "bg-cyan-500/60",
-  },
-  "mlops-infra": {
-    label: "MLOps / Infra",
-    chipClass:
-      "border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300",
-    stripClass: "bg-amber-500/60",
-  },
-};
-
 type CategoryFilter = "all" | ProjectCategory;
 
-const categoryFilterLabels: Record<CategoryFilter, string> = {
+const categoryLabels: Record<CategoryFilter, string> = {
   all: "All",
   "ai-ml": "AI / ML",
   "full-stack": "Full-Stack",
@@ -54,7 +20,39 @@ const categoryFilterLabels: Record<CategoryFilter, string> = {
   "mlops-infra": "MLOps / Infra",
 };
 
-const INITIAL_VISIBLE_PROJECTS = 4;
+const FILTERS: CategoryFilter[] = [
+  "all",
+  "ai-ml",
+  "full-stack",
+  "real-time",
+  "mlops-infra",
+];
+
+const INITIAL_VISIBLE_PROJECTS = 6;
+
+/** Cover art for projects without a screenshot: dot grid, glow, monogram. */
+function ProjectArt({ project }: { project: Project }) {
+  return (
+    <div className="relative h-full w-full overflow-hidden bg-zen-paper">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[radial-gradient(rgb(var(--zen-subtext)/0.28)_1px,transparent_1px)] [background-size:14px_14px] [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute -right-12 -top-12 h-48 w-48 rounded-full bg-zen-accent/25 blur-3xl"
+      />
+      <div className="relative flex h-full flex-col justify-between p-5">
+        <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-zen-surface bg-zen-bg/80 font-mono text-xs font-semibold text-zen-accent backdrop-blur-sm">
+          {project.logo}
+        </span>
+        <p className="line-clamp-2 max-w-[85%] font-heading text-2xl font-bold leading-tight tracking-tight text-zen-text/80">
+          {project.name}
+        </p>
+      </div>
+    </div>
+  );
+}
 
 export default function FeaturedProjects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -117,15 +115,7 @@ export default function FeaturedProjects() {
       <div className="space-y-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap gap-2">
-            {(
-              [
-                "all",
-                "ai-ml",
-                "full-stack",
-                "real-time",
-                "mlops-infra",
-              ] as const
-            ).map((category) => {
+            {FILTERS.map((category) => {
               const isActive = activeCategory === category;
 
               return (
@@ -137,110 +127,109 @@ export default function FeaturedProjects() {
                     setActiveCategory(category);
                     setShowAll(false);
                   }}
-                  className={`rounded-full border px-3 py-1.5 text-xs font-semibold uppercase tracking-wide transition-colors ${
+                  className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
                     isActive
-                      ? "border-zen-subtext bg-zen-paper text-zen-text"
-                      : "border-zen-surface text-zen-subtext hover:bg-zen-paper"
+                      ? "border-zen-text bg-zen-text text-zen-bg"
+                      : "border-zen-surface text-zen-subtext hover:border-zen-subtext/40 hover:text-zen-text"
                   }`}
                 >
-                  {categoryFilterLabels[category]}
+                  {categoryLabels[category]}
                 </button>
               );
             })}
           </div>
 
-          <p className="text-xs font-medium uppercase tracking-widest text-zen-subtext">
-            Showing {visibleProjects.length} of {filteredProjects.length}
+          <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-zen-subtext">
+            {visibleProjects.length} / {filteredProjects.length}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6">
-          {visibleProjects.map((project) => {
-            const style = categoryStyles[project.category];
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          {visibleProjects.map((project) => (
+            <motion.article
+              layoutId={`card-${project.name}`}
+              key={project.name}
+              onClick={() => setSelectedProject(project)}
+              className="group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-zen-surface bg-zen-paper/60 transition-colors duration-300 hover:border-zen-subtext/40"
+            >
+              <div className="relative aspect-video overflow-hidden border-b border-zen-surface bg-zen-surface/40">
+                {project.image ? (
+                  <Image
+                    src={project.image}
+                    alt=""
+                    fill
+                    sizes="(min-width: 640px) 360px, 100vw"
+                    className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  />
+                ) : (
+                  <ProjectArt project={project} />
+                )}
+              </div>
 
-            return (
-              <motion.div
-                layoutId={`card-${project.name}`}
-                key={project.name}
-                onClick={() => setSelectedProject(project)}
-                className="hover:border-zen-subtext/30 group relative cursor-pointer overflow-hidden rounded-2xl border border-zen-surface bg-zen-paper p-5 shadow-sm transition-all duration-300 hover:shadow-md md:p-6"
-              >
-                <span
-                  className={`absolute inset-y-0 left-0 w-1 ${style.stripClass}`}
-                  aria-hidden="true"
-                />
-
-                <div className="mb-4 flex flex-col items-start justify-between gap-3 md:flex-row md:items-start">
-                  <div className="space-y-1.5">
-                    <motion.h3
-                      layoutId={`title-${project.name}`}
-                      className="font-heading text-lg font-bold text-zen-text transition-colors group-hover:text-zen-accent md:text-xl"
-                    >
-                      {project.name}
-                    </motion.h3>
-                    <span
-                      className={`inline-flex rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-widest ${style.chipClass}`}
-                    >
-                      {style.label}
+              <div className="flex flex-1 flex-col p-5">
+                <div className="mb-2 flex items-center justify-between gap-3">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-zen-subtext">
+                    {categoryLabels[project.category]}
+                  </span>
+                  {project.liveUrl && (
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-zen-accent">
+                      <span className="h-1.5 w-1.5 rounded-full bg-zen-accent" />
+                      Live
                     </span>
-                  </div>
+                  )}
+                </div>
 
-                  <div className="flex flex-wrap items-center gap-1.5">
+                <motion.h3
+                  layoutId={`title-${project.name}`}
+                  className="font-heading text-lg font-bold leading-snug text-zen-text"
+                >
+                  {project.name}
+                </motion.h3>
+
+                <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-zen-subtext">
+                  {project.description}
+                </p>
+
+                <div className="mt-auto flex items-end justify-between gap-3 pt-5">
+                  <ul className="flex flex-wrap gap-1.5">
                     {project.tech.slice(0, 3).map((t) => (
-                      <span
+                      <li
                         key={t}
-                        className="rounded border border-zen-surface bg-zen-paper px-2.5 py-1 text-[10px] font-medium text-zen-subtext sm:text-xs"
+                        className="rounded-full border border-zen-surface px-2 py-0.5 text-[11px] text-zen-subtext"
                       >
                         {t}
-                      </span>
+                      </li>
                     ))}
-                    {project.tech.length > 3 && (
-                      <span className="text-zen-subtext/70 rounded border border-transparent px-1 py-1 text-[10px] font-medium sm:text-xs">
-                        +{project.tech.length - 3}
-                      </span>
-                    )}
-                  </div>
+                  </ul>
+                  {/* Real button for keyboard/screen-reader users; the
+                      click bubbles to the card's onClick to open the modal. */}
+                  <button
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-label={`View details for ${project.name}`}
+                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-zen-surface text-zen-subtext transition-colors group-hover:border-zen-accent/50 group-hover:text-zen-accent"
+                  >
+                    <ArrowUpRight
+                      size={15}
+                      className="transition-transform duration-300 group-hover:-translate-y-px group-hover:translate-x-px"
+                    />
+                  </button>
                 </div>
-
-                <motion.p
-                  layoutId={`desc-${project.name}`}
-                  className="border-l-2 border-zen-surface pl-4 text-sm leading-relaxed text-zen-text md:text-base"
-                >
-                  {project.description}
-                </motion.p>
-
-                <div className="pt-4">
-                  <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-                    <p className="flex items-center gap-2 text-xs font-medium text-zen-subtext md:text-sm">
-                      <span className="h-1 w-1 rounded-full bg-zen-accent"></span>
-                      <span className="line-clamp-1 max-w-[200px] italic md:max-w-xs xl:max-w-sm">
-                        Key learning: {project.learning}
-                      </span>
-                    </p>
-                    {/* Real button for keyboard/screen-reader users; the
-                        click bubbles to the card's onClick to open the modal. */}
-                    <button
-                      type="button"
-                      aria-haspopup="dialog"
-                      aria-label={`View details for ${project.name}`}
-                      className="inline-flex shrink-0 items-center rounded-sm border-b border-transparent pb-0.5 text-xs font-bold text-zen-subtext transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zen-accent focus-visible:ring-offset-4 focus-visible:ring-offset-zen-paper group-hover:border-zen-accent group-hover:text-zen-accent md:text-sm"
-                    >
-                      View Details <ArrowUpRight size={16} className="ml-1" />
-                    </button>
-                  </div>
-                </div>
-              </motion.div>
-            );
-          })}
+              </div>
+            </motion.article>
+          ))}
         </div>
 
         {filteredProjects.length > INITIAL_VISIBLE_PROJECTS && (
           <div className="flex justify-center pt-2">
             <button
+              type="button"
               onClick={() => setShowAll((prev) => !prev)}
-              className="inline-flex items-center gap-2 rounded-full border border-zen-surface px-4 py-2 text-xs font-bold uppercase tracking-wider text-zen-subtext transition-colors hover:bg-zen-paper hover:text-zen-text"
+              className="inline-flex h-10 items-center rounded-full border border-zen-surface px-5 text-sm font-medium text-zen-subtext transition-colors hover:border-zen-subtext/40 hover:text-zen-text"
             >
-              {showAll ? "Show less" : "Show more"}
+              {showAll
+                ? "Show fewer"
+                : `Show all ${filteredProjects.length} projects`}
             </button>
           </div>
         )}
@@ -255,7 +244,7 @@ export default function FeaturedProjects() {
               exit={{ opacity: 0 }}
               onClick={() => setSelectedProject(null)}
               aria-hidden="true"
-              className="absolute inset-0 bg-stone-100/60 backdrop-blur-md dark:bg-black/60"
+              className="absolute inset-0 bg-zen-bg/70 backdrop-blur-md"
             />
             <motion.div
               ref={dialogRef}
@@ -263,7 +252,7 @@ export default function FeaturedProjects() {
               aria-modal="true"
               aria-labelledby="project-dialog-title"
               layoutId={`card-${selectedProject.name}`}
-              className="border-zen-surface/50 relative z-10 flex max-h-[85vh] w-full max-w-2xl flex-col rounded-2xl border bg-zen-bg shadow-2xl shadow-stone-200 dark:shadow-black"
+              className="relative z-10 flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-zen-surface bg-zen-bg shadow-2xl shadow-black/10 dark:shadow-black/60"
             >
               <button
                 ref={closeButtonRef}
@@ -273,34 +262,35 @@ export default function FeaturedProjects() {
                   e.stopPropagation();
                   setSelectedProject(null);
                 }}
-                className="bg-zen-surface/50 absolute right-4 top-4 z-20 rounded-full p-1.5 text-zen-text backdrop-blur-md transition-colors duration-200 hover:scale-110 hover:bg-zen-paper"
+                className="absolute right-4 top-4 z-20 rounded-full border border-zen-surface bg-zen-bg/80 p-1.5 text-zen-text backdrop-blur-md transition-colors hover:text-zen-accent"
               >
-                <X size={20} />
+                <X size={18} />
               </button>
 
               {/* Image Section - Top */}
-              <div className="border-zen-surface/50 relative flex h-48 shrink-0 items-center justify-center overflow-hidden rounded-t-2xl border-b bg-zen-surface sm:h-56">
+              <div className="relative flex h-48 shrink-0 items-center justify-center overflow-hidden border-b border-zen-surface bg-zen-paper sm:h-60">
                 {selectedProject.image ? (
                   <>
                     <Image
                       src={selectedProject.image}
                       alt=""
                       fill
+                      sizes="672px"
                       className="object-cover opacity-30 blur-md"
                     />
                     <Image
                       src={selectedProject.image}
                       alt={selectedProject.name}
                       fill
-                      className="z-10 object-contain p-4 transition-transform duration-500 hover:scale-105"
+                      sizes="672px"
+                      className="z-10 object-contain p-4"
                     />
                   </>
                 ) : (
-                  <div className="text-4xl opacity-20">🖼️</div>
+                  <ProjectArt project={selectedProject} />
                 )}
               </div>
 
-              {/* Content Section - Bottom */}
               {/* data-lenis-prevent lets this panel scroll natively instead
                   of Lenis hijacking the wheel and scrolling the page behind. */}
               <div
@@ -309,66 +299,64 @@ export default function FeaturedProjects() {
               >
                 <motion.div
                   layoutId={`title-${selectedProject.name}`}
-                  className="mb-4"
+                  className="mb-5"
                 >
+                  <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.18em] text-zen-subtext">
+                    {categoryLabels[selectedProject.category]}
+                  </p>
                   <h3
                     id="project-dialog-title"
                     className="mb-3 font-heading text-2xl font-bold leading-tight text-zen-text"
                   >
                     {selectedProject.name}
                   </h3>
-                  <div className="flex flex-wrap gap-2">
+                  <ul className="flex flex-wrap gap-1.5">
                     {selectedProject.tech.map((t) => (
-                      <span
+                      <li
                         key={t}
-                        className="border-zen-subtext/20 rounded-full border px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-zen-subtext"
+                        className="rounded-full border border-zen-surface px-2.5 py-0.5 text-[11px] text-zen-subtext"
                       >
                         {t}
-                      </span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </motion.div>
 
-                <div className="text-zen-text/90 space-y-4 text-sm">
-                  <motion.p
-                    layoutId={`desc-${selectedProject.name}`}
-                    className="leading-relaxed"
-                  >
+                <div className="space-y-5 text-sm">
+                  <p className="leading-relaxed text-zen-text">
                     {selectedProject.description}
-                  </motion.p>
+                  </p>
 
-                  <div className="border-zen-surface/50 bg-zen-paper/50 rounded-lg border p-3">
-                    <p className="mb-1 text-xs font-bold uppercase tracking-widest text-zen-subtext">
-                      Key Insight
+                  <div className="rounded-xl border border-zen-surface bg-zen-paper/60 p-4">
+                    <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-zen-accent">
+                      Key learning
                     </p>
-                    <p className="text-zen-text/80 font-medium italic">
-                      &quot;{selectedProject.learning}&quot;
+                    <p className="leading-relaxed text-zen-text">
+                      {selectedProject.learning}
                     </p>
                   </div>
 
-                  <div className="pt-2">
-                    <div className="flex flex-col gap-3 sm:flex-row">
-                      {selectedProject.liveUrl && (
-                        <a
-                          href={selectedProject.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-zen-text py-3 text-sm font-bold text-zen-bg transition-all hover:bg-zen-accent"
-                        >
-                          Visit Live Site <ArrowUpRight size={16} />
-                        </a>
-                      )}
-                      {selectedProject.githubUrl && (
-                        <a
-                          href={selectedProject.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-zen-surface bg-zen-paper py-3 text-sm font-bold text-zen-text transition-all hover:bg-zen-surface hover:text-zen-accent"
-                        >
-                          View Source <Github size={16} />
-                        </a>
-                      )}
-                    </div>
+                  <div className="flex flex-col gap-3 pt-1 sm:flex-row">
+                    {selectedProject.liveUrl && (
+                      <a
+                        href={selectedProject.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-zen-text text-sm font-medium text-zen-bg transition-colors hover:bg-zen-accent"
+                      >
+                        Visit live site <ArrowUpRight size={16} />
+                      </a>
+                    )}
+                    {selectedProject.githubUrl && (
+                      <a
+                        href={selectedProject.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full border border-zen-surface text-sm font-medium text-zen-text transition-colors hover:border-zen-subtext/40 hover:bg-zen-paper"
+                      >
+                        View source <Github size={16} />
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>

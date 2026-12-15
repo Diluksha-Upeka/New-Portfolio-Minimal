@@ -52,14 +52,16 @@ export default function RootLayout({
                 <a
                   href="https://github.com/Diluksha-Upeka"
                   target="_blank"
-                  className="hover:text-zen-text"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-zen-accent"
                 >
                   GitHub
                 </a>
                 <a
                   href="https://www.linkedin.com/in/upeka-diluksha"
                   target="_blank"
-                  className="hover:text-zen-text"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-zen-accent"
                 >
                   LinkedIn
                 </a>

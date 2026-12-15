@@ -3,28 +3,24 @@
 @tailwind utilities;
 
 @layer base {
+  /* Colors are stored as RGB channels so Tailwind opacity modifiers work
+     (e.g. border-zen-surface/50). See tailwind.config.ts. */
   :root {
-    --background: #fafaf9;
-    --foreground: #44403c;
-    /* Zen Theme Colors */
-    --zen-bg: #fafaf9; /* Stone 50 */
-    --zen-paper: #f5f5f4; /* Stone 100 */
-    --zen-surface: #e7e5e4; /* Stone 200 */
-    --zen-text: #44403c; /* Stone 700 */
-    --zen-subtext: #78716c; /* Stone 500 */
-    --zen-accent: #57534e; /* Stone 600 */
+    --zen-bg: 250 250 249; /* stone-50 */
+    --zen-paper: 245 245 244; /* stone-100 */
+    --zen-surface: 231 229 228; /* stone-200 */
+    --zen-text: 41 37 36; /* stone-800 */
+    --zen-subtext: 120 113 108; /* stone-500 */
+    --zen-accent: 124 58 237; /* violet-600 */
   }
 
   .dark {
-    --background: #09090b;
-    --foreground: #fafafa;
-    /* Zen Dark Theme Colors */
-    --zen-bg: #0c0a09; /* stone-950/custom very dark */
-    --zen-paper: #161412; /* slightly lighter than bg */
-    --zen-surface: #292524; /* stone-800 */
-    --zen-text: #e7e5e4; /* stone-200 */
-    --zen-subtext: #a8a29e; /* stone-400 */
-    --zen-accent: #d6d3d1; /* stone-300 */
+    --zen-bg: 12 10 9; /* stone-950 */
+    --zen-paper: 22 20 18;
+    --zen-surface: 41 37 36; /* stone-800 */
+    --zen-text: 231 229 228; /* stone-200 */
+    --zen-subtext: 168 162 158; /* stone-400 */
+    --zen-accent: 167 139 250; /* violet-400 */
   }
 
   body {
@@ -34,7 +30,13 @@
 
   /* Custom selection color */
   ::selection {
-    @apply bg-zen-surface text-zen-text;
+    @apply bg-zen-accent/20 text-zen-text;
+  }
+
+  /* One consistent, visible focus style for keyboard users */
+  :focus-visible {
+    outline: 2px solid rgb(var(--zen-accent));
+    outline-offset: 3px;
   }
 }
 

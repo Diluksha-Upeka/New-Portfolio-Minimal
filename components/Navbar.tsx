@@ -7,9 +7,9 @@ import { Code2, Briefcase, FolderGit2, Mail } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 
 const navItems = [
-  { name: "Tech", href: "/#tech", icon: Code2 },
-  { name: "Experience", href: "/#work", icon: Briefcase },
   { name: "Projects", href: "/#projects", icon: FolderGit2 },
+  { name: "Experience", href: "/#work", icon: Briefcase },
+  { name: "Skills", href: "/#tech", icon: Code2 },
   { name: "Contact", href: "mailto:dilukshaupeka@gmail.com", icon: Mail },
 ];
 
@@ -54,10 +54,10 @@ export default function Navbar() {
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className={`pointer-events-auto flex items-center gap-8 rounded-full border border-white/20 px-6 py-3 shadow-lg shadow-stone-900/5 transition-all duration-500 ease-out ${
+        className={`pointer-events-auto flex items-center gap-8 rounded-full border px-6 py-3 shadow-lg shadow-black/5 backdrop-blur-xl backdrop-saturate-150 transition-all duration-500 ease-out ${
           scrolled
-            ? "glass-panel scale-90 sm:scale-100"
-            : "scale-100 border-transparent bg-white/80 backdrop-blur-md dark:bg-stone-900/80"
+            ? "scale-90 border-zen-surface bg-zen-bg/70 sm:scale-100"
+            : "scale-100 border-zen-surface/60 bg-zen-bg/80"
         }`}
       >
         <div className="mr-4 flex items-center gap-4">
@@ -101,7 +101,7 @@ export default function Navbar() {
                 {isActive && (
                   <motion.span
                     layoutId="active-pill"
-                    className="absolute inset-0 z-0 rounded-full bg-stone-200/60 dark:bg-stone-700/60"
+                    className="absolute inset-0 z-0 rounded-full bg-zen-surface/70"
                     transition={{
                       type: "spring",
                       stiffness: 300,
@@ -111,7 +111,7 @@ export default function Navbar() {
                 )}
 
                 {!isActive && (
-                  <span className="absolute inset-0 z-0 origin-center scale-0 rounded-full bg-stone-200/50 transition-transform duration-300 ease-out group-hover:scale-100 dark:bg-stone-800/50" />
+                  <span className="absolute inset-0 z-0 origin-center scale-0 rounded-full bg-zen-surface/50 transition-transform duration-300 ease-out group-hover:scale-100" />
                 )}
               </Link>
             );

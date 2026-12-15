@@ -6,7 +6,7 @@ const config: Config = {
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
-  darkMode: "class", // Disable automatic dark mode
+  darkMode: "class", // Toggled by next-themes
   theme: {
     extend: {
       fontFamily: {
@@ -15,12 +15,12 @@ const config: Config = {
       },
       colors: {
         zen: {
-          bg: "var(--zen-bg)",
-          paper: "var(--zen-paper)",
-          surface: "var(--zen-surface)",
-          text: "var(--zen-text)",
-          subtext: "var(--zen-subtext)",
-          accent: "var(--zen-accent)",
+          bg: "rgb(var(--zen-bg) / <alpha-value>)",
+          paper: "rgb(var(--zen-paper) / <alpha-value>)",
+          surface: "rgb(var(--zen-surface) / <alpha-value>)",
+          text: "rgb(var(--zen-text) / <alpha-value>)",
+          subtext: "rgb(var(--zen-subtext) / <alpha-value>)",
+          accent: "rgb(var(--zen-accent) / <alpha-value>)",
         },
       },
       animation: {
