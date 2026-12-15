@@ -65,22 +65,17 @@ High-level overview:
 ```text
 app/
 	layout.tsx        # Global layout + footer
-	page.tsx          # Home page (sections: home, tech, work, projects)
-	about/
-	contact/
-	projects/
+	page.tsx          # Home page (sections: home, showcase, tech, work, projects)
 components/
 	FeaturedProjects.tsx   # Featured project cards + zen modal
+	VideoCarousel.tsx      # Demo videos (lazy-loaded, play only when visible)
 	ScrollProgress.tsx     # Right-side scroll indicator
 	Navbar.tsx
-	Footer.tsx
-	ContactForm.tsx
 lib/
-	github.ts          # GitHub API helper (optional)
+	data.ts            # Site content (hero, projects, videos, ...)
 public/
-	profile.png
-	cv.pdf
-	projects/          # Project screenshots used by the modal
+	profile.webp
+	projects/          # Project screenshots, demo videos + posters, CV PDF
 ```
 
 ---

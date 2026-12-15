@@ -22,11 +22,11 @@ export const HERO_DATA = {
   title: "Building production-ready AI systems ",
   titleHighlight: "from models to scalable software.",
   status: "Software Engineer • AI/ML • Agentic AI • RAG",
-  image: "/profile.png",
+  image: "/profile.webp",
   email: "dilukshaupeka@gmail.com",
   github: "https://github.com/Diluksha-Upeka",
   linkedin: "https://www.linkedin.com/in/upeka-diluksha",
-  cv: "/projects/CV (4).pdf",
+  cv: "/projects/Upeka_Diluksha_CV.pdf",
 };
 
 export const PROOF_BAR_DATA = [
@@ -49,13 +49,17 @@ export const SHOWCASE_VIDEOS = [
     id: "neurospace",
     title: "NeuroSpace Demo",
     src: "/projects/neurospace_demo.mp4",
-    link: "",
+    poster: "/projects/neurospace_demo-poster.webp",
+    link: "https://github.com/Diluksha-Upeka/Neurospace",
+    linkLabel: "Source",
   },
   {
     id: "context-iq",
     title: "Context IQ Demo",
     src: "/projects/contextiq-demo.mp4",
+    poster: "/projects/contextiq-demo-poster.webp",
     link: "https://contextiq-rag.vercel.app/",
+    linkLabel: "Live Demo",
   },
 ];
 
